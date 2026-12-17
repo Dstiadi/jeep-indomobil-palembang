@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update domain sesuai URL GitHub Pages atau custom domain Anda
+# Sitemap: https://username.github.io/nama-repo/sitemap.xml
