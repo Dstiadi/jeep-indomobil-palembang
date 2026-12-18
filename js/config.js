@@ -21,7 +21,6 @@ export const SITE_CONFIG = {
   phoneDisplay: '0821-8399-1720',
   phoneHref: '+6282183991720',
   whatsappNumber: '6282183991720',
-  salesEmail: 'sales@stellantispalembang.id',
 
   // Endpoint Cloudflare Pages Function (otomatis fallback ke Mode Pratinjau saat dibuka di GitHub Pages).
   offerApiEndpoint: '/api/submit-offer',

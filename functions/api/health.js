@@ -9,7 +9,8 @@ export async function onRequestGet({ env }) {
     env.GOOGLE_SPREADSHEET_ID
   );
   const emailConfigured = Boolean(
-    (env.RESEND_API_KEY || env.BREVO_API_KEY) && env.NOTIFY_EMAIL
+    (env.RESEND_API_KEY || env.BREVO_API_KEY) &&
+    (env.NOTIFY_EMAIL || 'sales.stellantispalembang@gmail.com')
   );
 
   return new Response(

@@ -16,6 +16,7 @@ const OFFICIAL_CATALOG = {
 };
 
 const BW_COLORS = new Set(['PW7', 'PX8']);
+const DEFAULT_NOTIFY_EMAIL = 'sales.stellantispalembang@gmail.com';
 
 const SHEET_HEADERS = [
   'Waktu Masuk (WIB)',
@@ -172,7 +173,7 @@ export async function onRequestPost({ request, env }) {
       env.GOOGLE_PRIVATE_KEY &&
       env.GOOGLE_SPREADSHEET_ID
     );
-    const emailReady = Boolean((env.RESEND_API_KEY || env.BREVO_API_KEY) && env.NOTIFY_EMAIL);
+    const emailReady = Boolean((env.RESEND_API_KEY || env.BREVO_API_KEY) && (env.NOTIFY_EMAIL || DEFAULT_NOTIFY_EMAIL));
 
     if (!sheetsReady && !emailReady) {
       return jsonResponse(
@@ -394,7 +395,7 @@ function base64UrlEncodeBytes(bytes) {
 async function sendGmailNotification(env, lead) {
   const subject = `[Penawaran Masuk Jeep Palembang] ${lead.unitName} - ${lead.fullName} (${lead.referenceId})`;
   const html = buildEmailHtml(lead);
-  const recipient = env.NOTIFY_EMAIL.trim();
+  const recipient = (env.NOTIFY_EMAIL || DEFAULT_NOTIFY_EMAIL).trim();
 
   if (env.RESEND_API_KEY) {
     const fromAddr = (env.RESEND_FROM || 'Jeep Indomobil Palembang <onboarding@resend.dev>').trim();

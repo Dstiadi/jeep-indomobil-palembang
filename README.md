@@ -2,9 +2,9 @@
 
 Website penjualan resmi **Jeep Indomobil Palembang — PT. Wahana Wirawan Palembang (Indomobil Group / Stellantis Brand House)** di **Jl. Demang Lebar Daun No. 24 (Depan RS. Siti Khodijah), Palembang**, dirancang untuk **Cloudflare Pages** yang terhubung langsung ke **repository GitHub**, **tanpa menggunakan Google Apps Script**.
 
-- **Kontak Sales Head Resmi:** Feby Fiona (`0821-8399-1720` / `wa.me/6282183991720` / `sales@stellantispalembang.id`)
+- **Kontak Sales Head Resmi:** Feby Fiona (`0821-8399-1720` / `wa.me/6282183991720`)
+- **Email Tujuan Penawaran Masuk (Server-Side):** `sales.stellantispalembang@gmail.com`
 - **Leasing Rekanan:** IMFI / Indomobil Finance • BCA Finance • Mandiri Tunas Finance
-- **Rekening Resmi Perusahaan:** BCA `021-168-7788` & Mandiri `124-000-602-6216` a.n. PT Wahana Wirawan Palembang
 
 ## Arsitektur Sistem
 - **Frontend Statis:** `index.html`, `css/styles.css`, `js/*.js`, dan aset foto/video showroom di `assets/`.
@@ -52,7 +52,7 @@ Jika Anda ingin memperlihatkan website ini terlebih dahulu ke client melalui **G
 1. **Pastikan Tidak Ada File Rahasia sebelum Commit:**
    - Pastikan Anda **tidak** memasukkan file `.dev.vars`, Service Account JSON, API key email, maupun password ke folder proyek.
    - File [.gitignore](.gitignore) sudah memblokir `.dev.vars`, `.dev.vars.*`, `.wrangler/`, dan `node_modules/`.
-   - Di [js/config.js](js/config.js), hanya ada informasi showroom publik (`Feby Fiona`, `0821-8399-1720`, `sales@stellantispalembang.id`, `Jl. Demang Lebar Daun No. 24`), tanpa kredensial privat apa pun.
+   - Di [js/config.js](js/config.js), hanya ada informasi showroom publik (`Feby Fiona`, `0821-8399-1720`, `Jl. Demang Lebar Daun No. 24`), tanpa kredensial privat apa pun.
 2. **Buat Repository GitHub & Push Kode:**
    ```powershell
    cd "C:\Users\asus\.gemini\antigravity\scratch\indomobil-stellantis-jeep-palembang"

@@ -18,6 +18,7 @@ import {
   trackAdsConversion
 } from './analytics.js';
 
+const THEME_STORAGE_KEY = 'jeep_plg_theme';
 const formOpenedAt = Date.now();
 
 const simState = {
@@ -121,40 +122,88 @@ function updateSimulationUI() {
   pill.append(spanScheme);
 }
 
+function getSavedTheme() {
+  try {
+    const val = localStorage.getItem(THEME_STORAGE_KEY);
+    return val === 'light' || val === 'dark' || val === 'auto' ? val : 'auto';
+  } catch {
+    return 'auto';
+  }
+}
+
+function applyTheme(choice) {
+  const root = document.documentElement;
+  if (choice === 'light' || choice === 'dark') {
+    root.setAttribute('data-theme', choice);
+  } else {
+    root.removeAttribute('data-theme');
+  }
+
+  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  const effectiveLight = choice === 'light' || (choice === 'auto' && prefersLight);
+  const metaTheme = document.getElementById('meta-theme-color');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', effectiveLight ? '#f4f6f9' : '#0b0d0f');
+  }
+
+  document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+    const active = btn.dataset.themeChoice === choice;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function initThemeController() {
+  const saved = getSavedTheme();
+  applyTheme(saved);
+
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onSystemChange = () => {
+      if (getSavedTheme() === 'auto') {
+        applyTheme('auto');
+      }
+    };
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onSystemChange);
+    }
+  }
+}
+
 function renderColorExplorerAndSelect() {
   const swatchGrid = document.getElementById('swatch-grid');
   const colorSelect = document.getElementById('sim-color');
-  swatchGrid.replaceChildren();
+  if (swatchGrid) swatchGrid.replaceChildren();
   colorSelect.replaceChildren();
 
   JEEP_COLORS.forEach((color) => {
-    // Option untuk select simulator
     const opt = document.createElement('option');
     opt.value = color.code;
     opt.textContent = `${color.code} - ${color.name} (${color.tier === 'bw' ? 'Standard' : '+Rp 12 Jt'})`;
     colorSelect.appendChild(opt);
 
-    // Swatch button
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `swatch-btn${color.code === simState.colorCode ? ' is-active' : ''}`;
-    btn.dataset.colorCode = color.code;
-    btn.setAttribute('role', 'radio');
-    btn.setAttribute('aria-checked', String(color.code === simState.colorCode));
+    if (swatchGrid) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `swatch-btn${color.code === simState.colorCode ? ' is-active' : ''}`;
+      btn.dataset.colorCode = color.code;
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(color.code === simState.colorCode));
 
-    const dot = document.createElement('span');
-    dot.className = `swatch-circle ${color.cssClass}`;
+      const dot = document.createElement('span');
+      dot.className = `swatch-circle ${color.cssClass}`;
 
-    const meta = document.createElement('span');
-    meta.className = 'swatch-meta';
-    const title = document.createElement('strong');
-    title.textContent = `${color.code} - ${color.name}`;
-    const sub = document.createElement('span');
-    sub.textContent = color.tier === 'bw' ? 'Black & White' : 'Other Color (+12 Jt)';
+      const meta = document.createElement('span');
+      meta.className = 'swatch-meta';
+      const title = document.createElement('strong');
+      title.textContent = `${color.code} - ${color.name}`;
+      const sub = document.createElement('span');
+      sub.textContent = color.tier === 'bw' ? 'Black & White' : 'Other Color (+12 Jt)';
 
-    meta.append(title, sub);
-    btn.append(dot, meta);
-    swatchGrid.appendChild(btn);
+      meta.append(title, sub);
+      btn.append(dot, meta);
+      swatchGrid.appendChild(btn);
+    }
   });
 
   syncColorReadout();
@@ -163,9 +212,13 @@ function renderColorExplorerAndSelect() {
 function syncColorReadout() {
   const color = getSelectedColor();
   const dotPreview = document.getElementById('color-dot-preview');
-  dotPreview.className = `color-dot-preview ${color.cssClass}`;
-  document.getElementById('color-name-label').textContent = `${color.code} - ${color.name}`;
-  document.getElementById('color-tier-label').textContent = `Kategori: ${color.tierLabel}`;
+  if (dotPreview) {
+    dotPreview.className = `color-dot-preview ${color.cssClass}`;
+  }
+  const nameLabel = document.getElementById('color-name-label');
+  if (nameLabel) nameLabel.textContent = `${color.code} - ${color.name}`;
+  const tierLabel = document.getElementById('color-tier-label');
+  if (tierLabel) tierLabel.textContent = `Kategori: ${color.tierLabel}`;
 
   document.getElementById('sim-color').value = color.code;
   document.querySelectorAll('.swatch-btn').forEach((btn) => {
@@ -497,14 +550,30 @@ function wireEvents() {
     btn.addEventListener('click', () => selectUnitAndScroll(btn.dataset.unit, true));
   });
 
-  // Swatches
-  document.getElementById('swatch-grid').addEventListener('click', (e) => {
-    const btn = e.target.closest('.swatch-btn');
-    if (!btn) return;
-    simState.colorCode = btn.dataset.colorCode;
-    syncColorReadout();
-    updateSimulationUI();
+  // Theme switcher (Perangkat / Mode Siang / Mode Malam)
+  document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const choice = btn.dataset.themeChoice;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, choice);
+      } catch {
+        // Abaikan jika storage diblokir
+      }
+      applyTheme(choice);
+    });
   });
+
+  // Swatches (jika ada)
+  const swatchGridEl = document.getElementById('swatch-grid');
+  if (swatchGridEl) {
+    swatchGridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.swatch-btn');
+      if (!btn) return;
+      simState.colorCode = btn.dataset.colorCode;
+      syncColorReadout();
+      updateSimulationUI();
+    });
+  }
 
   // Simulator controls
   document.getElementById('sim-unit').addEventListener('change', (e) => {
@@ -642,6 +711,7 @@ function wireEvents() {
 }
 
 function init() {
+  initThemeController();
   captureAdsAttribution();
   const savedConsent = initAnalyticsAndConsent();
   if (!savedConsent) {

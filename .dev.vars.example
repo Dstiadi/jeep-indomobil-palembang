@@ -1,0 +1,14 @@
+# Contoh file environment lokal untuk `npx wrangler pages dev .`
+# Salin file ini menjadi `.dev.vars` saat menguji integrasi Google Sheets & Email di komputer lokal.
+# File `.dev.vars` sudah masuk daftar .gitignore sehingga tidak akan ikut ter-push ke GitHub.
+
+GOOGLE_SERVICE_ACCOUNT_EMAIL=cf-pages-sheets@project-anda.iam.gserviceaccount.com
+GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nISI_PRIVATE_KEY_ANDA\n-----END PRIVATE KEY-----\n"
+GOOGLE_SPREADSHEET_ID=ISI_SPREADSHEET_ID_ANDA
+GOOGLE_SHEET_NAME=
+NOTIFY_EMAIL=sales.stellantispalembang@gmail.com
+RESEND_API_KEY=
+RESEND_FROM=Jeep Indomobil Palembang <onboarding@resend.dev>
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=
+ALLOWED_ORIGIN=http://127.0.0.1:8788,http://localhost:8788
