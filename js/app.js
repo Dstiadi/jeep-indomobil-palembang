@@ -125,49 +125,38 @@ function updateSimulationUI() {
 function getSavedTheme() {
   try {
     const val = localStorage.getItem(THEME_STORAGE_KEY);
-    return val === 'light' || val === 'dark' || val === 'auto' ? val : 'auto';
+    return val === 'light' || val === 'dark' ? val : 'light';
   } catch {
-    return 'auto';
+    return 'light';
   }
 }
 
-function applyTheme(choice) {
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
   const root = document.documentElement;
-  if (choice === 'light' || choice === 'dark') {
-    root.setAttribute('data-theme', choice);
+  if (isDark) {
+    root.setAttribute('data-theme', 'dark');
   } else {
     root.removeAttribute('data-theme');
   }
 
-  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-  const effectiveLight = choice === 'light' || (choice === 'auto' && prefersLight);
   const metaTheme = document.getElementById('meta-theme-color');
   if (metaTheme) {
-    metaTheme.setAttribute('content', effectiveLight ? '#f4f6f9' : '#0b0d0f');
+    metaTheme.setAttribute('content', isDark ? '#0b0d0f' : '#f4f6f9');
   }
 
-  document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
-    const active = btn.dataset.themeChoice === choice;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-pressed', String(active));
-  });
+  const toggleBtn = document.getElementById('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-checked', String(isDark));
+    toggleBtn.setAttribute('aria-label', isDark ? 'Beralih ke Mode Siang' : 'Beralih ke Mode Malam');
+    toggleBtn.title = isDark
+      ? 'Mode Malam aktif — klik untuk beralih ke Mode Siang'
+      : 'Mode Siang aktif — klik untuk beralih ke Mode Malam';
+  }
 }
 
 function initThemeController() {
-  const saved = getSavedTheme();
-  applyTheme(saved);
-
-  if (window.matchMedia) {
-    const mq = window.matchMedia('(prefers-color-scheme: light)');
-    const onSystemChange = () => {
-      if (getSavedTheme() === 'auto') {
-        applyTheme('auto');
-      }
-    };
-    if (typeof mq.addEventListener === 'function') {
-      mq.addEventListener('change', onSystemChange);
-    }
-  }
+  applyTheme(getSavedTheme());
 }
 
 function renderColorExplorerAndSelect() {
@@ -550,18 +539,19 @@ function wireEvents() {
     btn.addEventListener('click', () => selectUnitAndScroll(btn.dataset.unit, true));
   });
 
-  // Theme switcher (Perangkat / Mode Siang / Mode Malam)
-  document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const choice = btn.dataset.themeChoice;
+  // Theme toggle switch (Mode Siang / Mode Malam)
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = getSavedTheme() === 'dark' ? 'light' : 'dark';
       try {
-        localStorage.setItem(THEME_STORAGE_KEY, choice);
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
       } catch {
         // Abaikan jika storage diblokir
       }
-      applyTheme(choice);
+      applyTheme(nextTheme);
     });
-  });
+  }
 
   // Swatches (jika ada)
   const swatchGridEl = document.getElementById('swatch-grid');

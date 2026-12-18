@@ -7,7 +7,7 @@
   <meta name="description" content="Dealer Resmi Jeep Indomobil Stellantis Palembang (PT Wahana Wirawan Palembang, Jl. Demang Lebar Daun No. 24). Cek harga resmi Jeep Wrangler Rubicon 4-Door, 2-Door &amp; Gladiator Rubicon OTR Palembang, simulasi kredit, dan ajukan penawaran resmi.">
   <meta name="keywords" content="Jeep Palembang, Indomobil Stellantis Palembang, Jeep Wrangler Rubicon Palembang, Jeep Gladiator Palembang, PT Wahana Wirawan Palembang, Dealer Resmi Jeep Demang, Simulasi Kredit Jeep Rubicon">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0b0d0f" id="meta-theme-color">
+  <meta name="theme-color" content="#f4f6f9" id="meta-theme-color">
 
   <!-- Security Meta Policies (diperkuat oleh HTTP Headers Cloudflare Pages di file _headers) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.id; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.id https://challenges.cloudflare.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
@@ -94,13 +94,8 @@
       </div>
       <div class="topbar-actions">
         <a href="tel:+6282183991720" class="topbar-link">0821-8399-1720 (Feby Fiona)</a>
-        <span class="divider topbar-offer-sep" aria-hidden="true">|</span>
-        <a href="#simulasi-penawaran" class="topbar-link highlight-link topbar-offer-link">Ajukan Penawaran</a>
-        <div class="theme-switcher" role="group" aria-label="Pilih mode tampilan">
-          <button type="button" class="theme-btn is-active" data-theme-choice="auto" title="Ikuti pengaturan perangkat">Perangkat</button>
-          <button type="button" class="theme-btn" data-theme-choice="light" title="Mode Siang (Terang)">Siang</button>
-          <button type="button" class="theme-btn" data-theme-choice="dark" title="Mode Malam (Gelap)">Malam</button>
-        </div>
+        <span class="divider" aria-hidden="true">|</span>
+        <a href="#simulasi-penawaran" class="topbar-link highlight-link">Ajukan Penawaran</a>
       </div>
     </div>
   </div>
@@ -763,11 +758,26 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Quick Action -->
-  <button type="button" class="floating-wa js-whatsapp-cta" data-source="floating_button" aria-label="Chat WhatsApp Feby Fiona Sales Head Jeep Palembang">
-    <span aria-hidden="true">WA</span>
-    <span>Feby Fiona</span>
-  </button>
+  <!-- Floating Quick Actions Dock (Theme Toggle & WhatsApp) -->
+  <div class="floating-dock">
+    <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false" aria-label="Beralih ke Mode Malam" title="Mode Siang aktif — klik untuk beralih ke Mode Malam">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <span class="toggle-track" aria-hidden="true">
+        <span class="toggle-thumb"></span>
+      </span>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+
+    <button type="button" class="floating-wa js-whatsapp-cta" data-source="floating_button" aria-label="Chat WhatsApp Feby Fiona Sales Head Jeep Palembang">
+      <span aria-hidden="true">WA</span>
+      <span>Feby Fiona</span>
+    </button>
+  </div>
 
   <!-- Brochure / Image Lightbox Modal -->
   <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
