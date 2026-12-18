@@ -219,8 +219,9 @@ textarea {
 
 .topbar-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem 0.7rem;
 }
 
 .topbar-link:hover {
@@ -1822,16 +1823,36 @@ summary:focus-visible {
     display: flex;
   }
 
-  .theme-switcher {
-    align-self: flex-start;
-  }
-
   .nav-cta-group {
     flex-direction: column;
   }
 
   .hero-trust-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0.55rem 0;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .topbar-offer-sep,
+  .topbar-offer-link {
+    display: none;
+  }
+
+  .theme-btn {
+    padding: 0.28rem 0.55rem;
+    font-size: 0.72rem;
   }
 }
 
