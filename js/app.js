@@ -428,7 +428,7 @@ async function handleOfferSubmit(event) {
       });
       showFeedback(
         'is-success',
-        `Simulasi penawaran siap (${referenceId}). Pada pratinjau statis GitHub Pages, silakan lanjutkan pengiriman data penawaran ini melalui tombol WhatsApp ${SITE_CONFIG.salesHeadName} di bawah (atau aktifkan backend di Cloudflare Pages saat live).`,
+        `Simulasi penawaran telah siap. Silakan lanjutkan pengiriman data penawaran melalui tombol "Kirim Salinan via WhatsApp Sales" di bawah agar langsung diproses oleh ${SITE_CONFIG.salesHeadName}.`,
         referenceId,
         waSummary
       );
@@ -448,7 +448,7 @@ async function handleOfferSubmit(event) {
       });
       showFeedback(
         'is-success',
-        'Simulasi & data penawaran siap (Cloudflare Env Vars Google API belum diisi). Admin dapat melengkapi Environment Variables di Cloudflare Pages agar otomatis masuk ke Google Sheets & Gmail.',
+        `Simulasi penawaran telah siap. Silakan lanjutkan pengiriman data penawaran melalui tombol "Kirim Salinan via WhatsApp Sales" di bawah agar langsung diproses oleh ${SITE_CONFIG.salesHeadName}.`,
         referenceId,
         waSummary
       );
@@ -471,7 +471,7 @@ async function handleOfferSubmit(event) {
 
     showFeedback(
       'is-success',
-      'Terima kasih! Penawaran Anda berhasil dikirim ke server Cloudflare dan tercatat otomatis untuk tim Sales Jeep Indomobil Palembang.',
+      `Terima kasih! Penawaran resmi Anda telah berhasil dikirim dan akan segera ditindaklanjuti oleh ${SITE_CONFIG.salesHeadName} & tim Sales Jeep Indomobil Palembang.`,
       referenceId,
       waSummary
     );
@@ -480,7 +480,7 @@ async function handleOfferSubmit(event) {
   } catch (err) {
     showFeedback(
       'is-error',
-      `Pengiriman ke server penawaran belum dapat diproses (${err.message}). Anda tetap dapat mengirim salinan simulasi ini langsung via WhatsApp Sales.`,
+      `Pengiriman formulir sedang mengalami kendala sementara. Silakan coba kembali atau lanjutkan pengiriman data penawaran melalui tombol "Kirim Salinan via WhatsApp Sales" di bawah.`,
       referenceId,
       waSummary
     );
